@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Terms of Service — Esmé</title>
+<meta name="description" content="The ground rules for using Esmé, the Discord bot of Vinland's Farmhouse.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --sky: #f1f6f0;
+  --paper: #fbfcf9;
+  --ink: #1d2b25;
+  --ink-soft: #4f6158;
+  --hay: #d6a531;
+  --hay-soft: #f7ecc6;
+  --teal: #27726d;
+  --teal-ink: #ffffff;
+  --wood: #c6b392;
+  --focus: #c9651f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky: #111b17;
+    --paper: #17241f;
+    --ink: #e6eee8;
+    --ink-soft: #a7b7ac;
+    --hay: #e0b64a;
+    --hay-soft: #302c1b;
+    --teal: #72c6bd;
+    --teal-ink: #0f1d19;
+    --wood: #4a4a3d;
+    --focus: #f0a15e;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+a { color: var(--teal); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--teal);
+  z-index: 10;
+}
+.skip:focus { top: 1rem; }
+
+.hero {
+  height: clamp(150px, 30vw, 360px);
+  overflow: hidden;
+  background: var(--hay-soft);
+}
+.hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.titleblock {
+  position: relative;
+  margin-top: -3.25rem;
+  background: var(--paper);
+  border-top: 5px solid var(--hay);
+  padding: 1.75rem 1.75rem 1.5rem;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5.2vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+
+.lede {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 44rem;
+  margin: 0.75rem 0 0;
+}
+
+.updated {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 3rem;
+  padding: 2.5rem 0 4rem;
+}
+
+.toc {
+  align-self: start;
+  position: sticky;
+  top: 1.5rem;
+  font-size: 0.97rem;
+}
+.toc-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--wood);
+}
+.toc a {
+  display: block;
+  padding: 0.28rem 0 0.28rem 0.9rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.toc a:hover { color: var(--teal); text-decoration: underline; }
+
+main section {
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--wood);
+  scroll-margin-top: 1rem;
+}
+main section:first-child { padding-top: 0; border-top: 0; }
+
+h2 { font-size: 1.7rem; font-weight: 700; margin-bottom: 1rem; }
+h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+
+p, li { max-width: 68ch; }
+p { margin: 0 0 1rem; }
+
+ul.plain { padding-left: 1.25rem; margin: 0 0 1rem; }
+ul.plain li { margin-bottom: 0.6rem; }
+
+.short {
+  background: var(--hay-soft);
+  border-left: 5px solid var(--hay);
+  border-radius: 0 6px 6px 0;
+  padding: 1.1rem 1.5rem 0.6rem;
+}
+.short ul { margin: 0; padding-left: 1.2rem; }
+.short li { margin-bottom: 0.7rem; }
+
+.record { padding: 1.4rem 0; border-top: 1px dashed var(--wood); }
+.record:first-of-type { border-top: 0; padding-top: 0.25rem; }
+.record dl {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  margin: 0;
+}
+.record dt { font-weight: 700; color: var(--ink-soft); }
+.record dd { margin: 0; max-width: 62ch; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0; }
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.15rem;
+  border-radius: 6px;
+  border: 2px solid var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-primary { background: var(--teal); color: var(--teal-ink); }
+.btn-ghost { color: var(--teal); }
+.btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+footer {
+  border-top: 1px solid var(--wood);
+  padding: 1.75rem 0 2.5rem;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+}
+footer p { max-width: 62ch; margin-bottom: 0.5rem; }
+.footnav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 1.75rem; }
+  .toc { position: static; }
+}
+
+@media (max-width: 560px) {
+  .titleblock { padding: 1.4rem 1.1rem 1.2rem; margin-top: -2.25rem; }
+  .record dl { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .record dd { margin-bottom: 0.6rem; }
+  .short { padding: 1rem 1.1rem 0.4rem; }
+}
+
+@media print {
+  .toc, .actions, .skip { display: none; }
+  body { background: #fff; color: #000; }
+  .layout { display: block; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the terms</a>
+
+<header class="hero">
+  <img src="https://lh3.googleusercontent.com/d/1yDXZC8nqIHsTUSnb9idUIZYRN_pCpfBU" width="1800" height="900" decoding="async" referrerpolicy="no-referrer" alt="Illustration of Esmé leaning on a wooden fence beside a wheat field, with a barn behind her.">
+</header>
+
+<div class="wrap">
+  <div class="titleblock">
+    <h1>Esmé's Terms of Service</h1>
+    <p class="lede">The ground rules for using Esmé in Vinland's Farmhouse, in plain language.</p>
+    <p class="updated">Last updated 15 December 2026</p>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ul>
+        <li><a href="#short">The short version</a></li>
+        <li><a href="#who">Who can use Esmé</a></li>
+        <li><a href="#what">What Esmé does</a></li>
+        <li><a href="#chat">Chatting with Esmé</a></li>
+        <li><a href="#rules">Rules for using Esmé</a></li>
+        <li><a href="#honeypot">Honeypot and moderation</a></li>
+        <li><a href="#tickets">Tickets and Farm applications</a></li>
+        <li><a href="#content">Your content</a></li>
+        <li><a href="#availability">Availability and changes</a></li>
+        <li><a href="#ending">Ending access</a></li>
+        <li><a href="#liability">Disclaimers and liability</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#changes">Changes to these terms</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main id="main">
+      <section id="short">
+        <h2>The short version</h2>
+        <p>These terms cover your use of Esmé in Vinland's Farmhouse. By using her commands, buttons, panels, or channels, you agree to them.</p>
+        <div class="short">
+          <ul>
+            <li>Esmé is free for members of Vinland's Farmhouse.</li>
+            <li>Be respectful, and don't spam, trick, or try to break her.</li>
+            <li>Never post in the armed honeypot channel—it kicks you immediately.</li>
+            <li>The server is 18+. Picking the under-18 onboarding answer removes you after about 5 minutes.</li>
+            <li>Automatic moderation deletes external server invites and times out spam or mass mentions.</li>
+            <li>Esmé chats using AI and can be wrong—she is a fictional character, not a person or advisor.</li>
+            <li>Staff may limit or remove your access if you misuse her, and Esmé is provided as is.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="who">
+        <h2>Who can use Esmé</h2>
+        <p>Esmé is made for members of Vinland's Farmhouse, an age-restricted 18+ community. You must be at least 18 (or the age of adulthood where you live, if higher), regardless of Discord's lower minimum age. Members who choose the under-18 option in onboarding receive <em>The Young Wolf</em> role and are removed automatically after about 5 minutes (with a DM if allowed).</p>
+        <p>Esmé runs on Discord, so <a href="https://discord.com/terms">Discord's Terms of Service</a> and <a href="https://discord.com/guidelines">Community Guidelines</a> apply alongside these terms. Esmé is independent and not affiliated with or endorsed by Discord.</p>
+      </section>
+
+      <section id="what">
+        <h2>What Esmé does</h2>
+        <p>Esmé is free to use, and features may be added, changed, or removed at any time. Today she:</p>
+        <ul class="plain">
+          <li>Welcomes new members and promotes eligible Wanderers to Skalds based on message activity.</li>
+          <li>Announces opted-in birthdays (with the Hall Revelers and 24-hour Birthday roles) and runs colour and pronoun role panels.</li>
+          <li>Creates temporary voice rooms and updates an optional live member-count channel.</li>
+          <li>Runs private support tickets and Farm applications.</li>
+          <li>Chats via AI inside her designated chat category when mentioned or replied to.</li>
+          <li>Generates quote pictures and still-to-GIF conversions (logging copies to staff outside ticket and Farm channels).</li>
+          <li>Supports staff with moderation commands, automod, raid alerts, the honeypot trap, under-18 removal, edit/delete logs, channel purges, staff-sent DMs and messages, and database backups.</li>
+        </ul>
+      </section>
+
+      <section id="chat">
+        <h2>Chatting with Esmé</h2>
+        <p>When you @mention or reply to Esmé inside her chat category, an outside AI service generates her reply. Mentions or replies outside her chat area are ignored.</p>
+        <ul class="plain">
+          <li><strong>Fictional character:</strong> Her replies are generated and can be wrong or outdated. Never rely on them for medical, legal, financial, or safety decisions, or treat them as official staff statements.</li>
+          <li><strong>No sensitive info:</strong> Don't share passwords or private details. Chat messages and limited recent context go to the external AI provider under its own terms (see the Privacy Policy).</li>
+          <li><strong>Issues &amp; cooldowns:</strong> Tell staff if a reply breaks server rules. Esmé enforces a short cooldown and may pause if the AI service is unavailable.</li>
+        </ul>
+      </section>
+
+      <section id="rules">
+        <h2>Rules for using Esmé</h2>
+        <ul class="plain">
+          <li>Use Esmé as intended—don't spam her commands, buttons, or forms, and don't farm meaningless messages to rush Skald promotion.</li>
+          <li>Don't exploit bugs, bypass permissions, access staff-only tools, or disrupt how Esmé runs; report bugs to staff.</li>
+          <li>Provide honest details in tickets and Farm applications, and never submit illegal, hateful, harassing, or abusive content.</li>
+          <li>Don't copy, scrape, or resell Esmé's data, or use her to collect information on other members.</li>
+          <li>Don't try to trick her AI into breaking server rules, exposing private details, or generating harmful content.</li>
+          <li>Don't use quotes or GIFs to harass anyone or mislead others about what someone said.</li>
+          <li>Don't evade automatic moderation or any ban, timeout, or kick (including with alt accounts), and follow all server rules.</li>
+        </ul>
+      </section>
+
+      <section id="honeypot">
+        <h2>Honeypot and moderation</h2>
+        <p><strong>Honeypot trap:</strong> One channel carries a clear warning as a trap for spam bots and compromised accounts. When armed by staff, posting anything there deletes your message and kicks you immediately. Do not post there, even as a joke.</p>
+        <p><strong>Under-18 &amp; automatic moderation:</strong> Esmé kicks onboarding members holding <em>The Young Wolf</em> role after about 5 minutes. She also deletes external Discord invite links, deletes 5+ mentions or <code>@everyone</code> with a 15-minute timeout, purges spam or flooding with a 10-minute timeout, and alerts staff on rapid joins. Staff are exempt from message checks.</p>
+        <p><strong>Staff actions &amp; appeals:</strong> Staff use Esmé to warn, time out, kick, ban, unban, purge channels, and review edit/delete and command logs. If you believe an automatic kick or moderation action was a mistake, email us for review.</p>
+      </section>
+
+      <section id="tickets">
+        <h2>Tickets and Farm applications</h2>
+        <p>Support tickets and Farm applications open private channels with staff. Full transcripts are saved when staff close a ticket, and staff may close tickets at any time. Farm applications ask a few intake questions (such as your JanitorAI profile link); applying does not guarantee approval.</p>
+      </section>
+
+      <section id="content">
+        <h2>Your content</h2>
+        <p>You keep ownership of what you write. By using Esmé, you permit us to process and display your submissions as described in the Privacy Policy—including birthday announcements, ticket transcripts, AI chat prompts, quote and GIF renders, and staff media log copies. You are responsible for having the right to share any text, links, or images you submit. Ask staff if you want a quote of your message taken down.</p>
+        <p>Esmé's code, written lines, and artwork belong to their respective creators and may not be copied, resold, or redistributed without permission.</p>
+      </section>
+
+      <section id="availability">
+        <h2>Availability and changes</h2>
+        <p>Esmé is a hobby project and may go offline for maintenance, updates, or issues with Discord, the AI provider, or hosting. We may modify, pause, or retire features at any time, and while we run backups, we cannot promise nothing will ever be lost.</p>
+      </section>
+
+      <section id="ending">
+        <h2>Ending access</h2>
+        <p>You can stop using Esmé anytime and ask for eligible data to be deleted under the Privacy Policy. Staff may limit your access or remove you from the server if you break these terms or server rules, and safety or moderation records may be kept.</p>
+      </section>
+
+      <section id="liability">
+        <h2>Disclaimers and liability</h2>
+        <p>Esmé is provided "as is" and "as available" without guarantees of uptime, accuracy, activity counts, role updates, birthday posts, or AI replies.</p>
+        <p>To the extent allowed by law, we are not liable for any loss or damage arising from using Esmé or her unavailability, including lost data, missed roles, or moderation actions taken in error. Nothing here limits rights that cannot legally be waived.</p>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy</h2>
+        <p>What Esmé handles, why, and how to have your data removed is described in our <a href="https://esme-privacy.ninja-1303.workers.dev/">Privacy Policy</a>, which is part of these terms.</p>
+      </section>
+
+      <section id="changes">
+        <h2>Changes to these terms</h2>
+        <p>We may update these terms by updating the date at the top and announcing meaningful changes in the server. Continuing to use Esmé after an update means you accept the revised terms.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>For questions about these terms or to appeal a moderation action, reach us either way:</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:esmeauge@gmail.com">Email esmeauge@gmail.com</a>
+          <a class="btn btn-ghost" href="https://discord.gg/xBFHWWE6eu">Join Vinland's Farmhouse</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>Esmé is an independent Discord bot and is not affiliated with or endorsed by Discord Inc.</p>
+    <p>This page sets no cookies and loads no analytics or scripts from anywhere else. Its banner image is loaded from Google's servers, so Google can see that your browser requested it.</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Privacy Policy — Esmé</title>
+<meta name="description" content="What Esmé, the Discord bot of Vinland's Farmhouse, handles and remembers, why she needs it, and how to have it removed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --sky: #f1f6f0;
+  --paper: #fbfcf9;
+  --ink: #1d2b25;
+  --ink-soft: #4f6158;
+  --hay: #d6a531;
+  --hay-soft: #f7ecc6;
+  --teal: #27726d;
+  --teal-ink: #ffffff;
+  --wood: #c6b392;
+  --focus: #c9651f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky: #111b17;
+    --paper: #17241f;
+    --ink: #e6eee8;
+    --ink-soft: #a7b7ac;
+    --hay: #e0b64a;
+    --hay-soft: #302c1b;
+    --teal: #72c6bd;
+    --teal-ink: #0f1d19;
+    --wood: #4a4a3d;
+    --focus: #f0a15e;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+a { color: var(--teal); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--teal);
+  z-index: 10;
+}
+.skip:focus { top: 1rem; }
+
+.hero {
+  height: clamp(150px, 30vw, 360px);
+  overflow: hidden;
+  background: var(--hay-soft);
+}
+.hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.titleblock {
+  position: relative;
+  margin-top: -3.25rem;
+  background: var(--paper);
+  border-top: 5px solid var(--hay);
+  padding: 1.75rem 1.75rem 1.5rem;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5.2vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+
+.lede {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 44rem;
+  margin: 0.75rem 0 0;
+}
+
+.updated {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 3rem;
+  padding: 2.5rem 0 4rem;
+}
+
+.toc {
+  align-self: start;
+  position: sticky;
+  top: 1.5rem;
+  font-size: 0.97rem;
+}
+.toc-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--wood);
+}
+.toc a {
+  display: block;
+  padding: 0.28rem 0 0.28rem 0.9rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.toc a:hover { color: var(--teal); text-decoration: underline; }
+
+main section {
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--wood);
+  scroll-margin-top: 1rem;
+}
+main section:first-child { padding-top: 0; border-top: 0; }
+
+h2 { font-size: 1.7rem; font-weight: 700; margin-bottom: 1rem; }
+h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+
+p, li { max-width: 68ch; }
+p { margin: 0 0 1rem; }
+
+ul.plain { padding-left: 1.25rem; margin: 0 0 1rem; }
+ul.plain li { margin-bottom: 0.6rem; }
+
+.short {
+  background: var(--hay-soft);
+  border-left: 5px solid var(--hay);
+  border-radius: 0 6px 6px 0;
+  padding: 1.1rem 1.5rem 0.6rem;
+}
+.short ul { margin: 0; padding-left: 1.2rem; }
+.short li { margin-bottom: 0.7rem; }
+
+.record { padding: 1.4rem 0; border-top: 1px dashed var(--wood); }
+.record:first-of-type { border-top: 0; padding-top: 0.25rem; }
+.record dl {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  margin: 0;
+}
+.record dt { font-weight: 700; color: var(--ink-soft); }
+.record dd { margin: 0; max-width: 62ch; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0; }
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.15rem;
+  border-radius: 6px;
+  border: 2px solid var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-primary { background: var(--teal); color: var(--teal-ink); }
+.btn-ghost { color: var(--teal); }
+.btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+footer {
+  border-top: 1px solid var(--wood);
+  padding: 1.75rem 0 2.5rem;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+}
+footer p { max-width: 62ch; margin-bottom: 0.5rem; }
+.footnav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 1.75rem; }
+  .toc { position: static; }
+}
+
+@media (max-width: 560px) {
+  .titleblock { padding: 1.4rem 1.1rem 1.2rem; margin-top: -2.25rem; }
+  .record dl { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .record dd { margin-bottom: 0.6rem; }
+  .short { padding: 1rem 1.1rem 0.4rem; }
+}
+
+@media print {
+  .toc, .actions, .skip { display: none; }
+  body { background: #fff; color: #000; }
+  .layout { display: block; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the policy</a>
+
+<header class="hero">
+  <img src="https://lh3.googleusercontent.com/d/1yDXZC8nqIHsTUSnb9idUIZYRN_pCpfBU" width="1800" height="900" decoding="async" referrerpolicy="no-referrer" alt="Illustration of Esmé leaning on a wooden fence beside a wheat field, with a barn behind her.">
+</header>
+
+<div class="wrap">
+  <div class="titleblock">
+    <h1>Esmé's Privacy Policy</h1>
+    <p class="lede">What Esmé handles and remembers in Vinland's Farmhouse, why she needs it, and how to have it removed.</p>
+    <p class="updated">Last updated 15 December 2026</p>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ul>
+        <li><a href="#short">The short version</a></li>
+        <li><a href="#keeps">What Esmé keeps</a></li>
+        <li><a href="#doesnt">What Esmé doesn't keep</a></li>
+        <li><a href="#why">Why we keep it</a></li>
+        <li><a href="#retention">How long we keep it</a></li>
+        <li><a href="#deleting">Deleting your data</a></li>
+        <li><a href="#access">Who can see it</a></li>
+        <li><a href="#children">Age limit</a></li>
+        <li><a href="#changes">Changes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main id="main">
+      <section id="short">
+        <h2>The short version</h2>
+        <p>Esmé is a custom Discord bot that runs only in Vinland's Farmhouse. She handles welcomes, activity ranks, birthdays, role panels, temporary voice rooms, member counts, tickets, Farm applications, AI chat, quote and GIF tools, and moderation.</p>
+        <div class="short">
+          <ul>
+            <li><strong>Database records:</strong> Esmé's database keeps only message counts for rank promotion (never message text), optional birthdays, role panel IDs, temporary voice channel IDs, and staff toggle/counter states.</li>
+            <li><strong>Staff logs:</strong> Ticket transcripts, moderation actions, edited or deleted messages, staff-sent DMs, command logs, and copies of quote/GIF images live in staff-only Discord channels.</li>
+            <li><strong>AI chat:</strong> Mentioning or replying to Esmé inside her chat area sends your message and limited recent context to an outside AI service to generate a reply. Esmé doesn't save chats in her database.</li>
+            <li><strong>No ads or selling:</strong> Nothing is sold or shared with advertisers, and we don't train AI ourselves. The outside AI service handles chat inputs under its own terms. <a href="#access">More below.</a></li>
+            <li><strong>Removal:</strong> You can ask us to remove your stored data at any time. <a href="#deleting">Here's how.</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="keeps">
+        <h2>What Esmé keeps</h2>
+
+        <div class="record">
+          <h3>Message activity &amp; Skald rank</h3>
+          <dl>
+            <dt>What</dt>
+            <dd>Your user ID, server ID, counted message total, last counted timestamp, and whether you've been promoted. Only one message per minute is counted (bots ignored); message text is never saved.</dd>
+            <dt>Why</dt>
+            <dd>To promote members with the Wanderers role to Skalds at 50 counted messages, and let staff check progress.</dd>
+            <dt>Where</dt>
+            <dd>Esmé's database.</dd>
+          </dl>
+        </div>
+
+        <div class="record">
+          <h3>Chatting with Esmé (AI)</h3>
+          <dl>
+            <dt>What</dt>
+            <dd>Works only inside Esmé's chat category when you @mention or reply to her (5-second cooldown; ignores <code>esme!</code> commands, <code>@everyone</code>, and the honeypot). Sends your display name, message text, up to 3 shrunk images (attachments, stickers, custom emoji, embed previews, or direct image URLs fetched by Esmé's server), any replied message snippet (author, up to 500 characters, and its images if not from Esmé), and up to 5 of your own messages from the past 6 hours in her chat area (up to 300 characters each) with her replies to them.</dd>
+            <dt>Why</dt>
+            <dd>So Esmé can reply in character and follow the thread of your conversation. Other members' messages are never sent to the AI.</dd>
+            <dt>Where</dt>
+            <dd>Sent live to an external AI service; nothing is saved in Esmé's database. If an AI call fails, Esmé reacts with ⚠️ and logs your mention, user ID, channel, message link, and error text to a staff error log.</dd>
+          </dl>
+        </div>
+
+        <div class="record">
+          <h3>Birthdays</h3>
+          <dl>
+            <dt>What</dt>
+            <dd>Only if submitted via the birthday panel: your user ID, birth month and day (no year), chosen timezone offset, last wished year, 24-hour Birthday role expiry, and submission timestamp (reviewable by the server owner). One submission per member unless staff clear it.</dd>
+            <dt>Why</dt>
+            <dd>To grant the Hall Revelers role, assign the Birthday role for 24 hours on your day, and post a public birthday card with your mention and avatar (pinging Hall Revelers at most once per 24 hours).</dd>
+            <dt>Where</dt>
+            <dd>Esmé's database and the birthday channel. Leaving the server or losing the Hall Revelers role automatically deletes your birthday record and submission history.</dd>
+          </dl>
+        </div>
+
+        <div class="record">
+          <h3>Tickets &amp; Farm applications</h3>
+          <dl>
+            <dt>What</dt>
+            <dd>Private channels (<code>ticket-*</code> or <code>farmers-*</code>) with your username and user ID in the channel topic. Farm applications ask 5 intake questions in the ticket (JanitorAI profile link, why you make bots, rooms in other servers, why a Farm here, and rule agreement).</dd>
+            <dt>Why</dt>
+            <dd>To support members, review Farm applications, and resolve disputes.</dd>
+            <dt>Where</dt>
+            <dd>Staff roles are pinged on open; open/close notes go to the staff ticket log; and full HTML (or text) transcripts with messages, timestamps, and attachments go to the staff transcript channel before the channel is deleted.</dd>
+          </dl>
+        </div>
+
+        <div class="record">
+          <h3>Quotes &amp; GIFs</h3>
+          <dl>
+            <dt>What</dt>
+            <dd><code>esme!quote</code> and the Quote menu render a message's text (up to 450 characters), author names, avatar, and message link (blocked in tickets and the honeypot). <code>esme!gif</code> converts a still image attachment or Discord-hosted embed image into a GIF.</dd>
+            <dt>Why</dt>
+            <dd>Fun visual extras for server members.</dd>
+            <dt>Where</dt>
+            <dd>Posted in the channel, with a copy and requester note sent to the staff media log (skipped in ticket and Farm channels). Nothing is saved in Esmé's database.</dd>
+          </dl>
+        </div>
+
+        <div class="record">
+          <h3>Moderation &amp; Honeypot</h3>
+          <dl>
+            <dt>What</dt>
+            <dd>Staff warnings, timeouts, kicks, bans (including by user ID), and unbans record the target's username, user ID, staff member, and reason (no running warning or timeout counts are stored). When armed by staff, the honeypot deletes any message posted there and kicks the sender immediately.</dd>
+            <dt>Why</dt>
+            <dd>To keep the server safe and keep a record of staff actions.</dd>
+            <dt>Where</dt>
+            <dd>The staff mod log, Discord's audit log, public channel notices (username, user ID, avatar, and reason), and DMs when Discord allows. The honeypot keeps only an anonymous catch count in Esmé's database.</dd>
+          </dl>
+        </div>
+
+        <div class="record">
+          <h3>Under-18 removal</h3>
+          <dl>
+            <dt>What</dt>
+            <dd>Members who select the under-18 option during Discord onboarding receive <em>The Young Wolf</em> role and are kicked about 5 minutes later (bots and staff exempt).</dd>
+            <dt>Why</dt>
+            <dd>Vinland's Farmhouse is strictly for adults (18+).</dd>
+            <dt>Where</dt>
+            <dd>Attempts a notice DM, then logs the kick in the staff mod log and Discord's audit log. Nothing goes into Esmé's database.</dd>
+          </dl>
+        </div>
+
+        <div class="record">
+          <h3>Automatic moderation</h3>
+          <dl>
+            <dt>What</dt>
+            <dd>Scans messages in real time (bots and staff exempt): deletes external Discord invite links; deletes 5+ mentions or <code>@everyone</code> with a 15-minute timeout; purges duplicate or burst spam within 7 seconds with a 10-minute timeout; and alerts staff if 6+ accounts join within 10 seconds.</dd>
+            <dt>Why</dt>
+            <dd>To protect the server from spam, scam invites, and raids around the clock.</dd>
+            <dt>Where</dt>
+            <dd>Message and join history stay in memory (RAM) only and clear on restart. Actions post to the staff mod log and channel notices.</dd>
+          </dl>
+        </div>
+
+        <div class="record">
+          <h3>Edited &amp; deleted messages</h3>
+          <dl>
+            <dt>What</dt>
+            <dd>Records author username, user ID, channel, timestamps, up to 800 characters before and after an edit (with a jump link), and up to 1,200 characters plus attachment filenames for deleted messages. Skips bots, the server owner, and the honeypot.</dd>
+            <dt>Why</dt>
+            <dd>To help staff investigate disputes or deleted rule-breaking messages.</dd>
+            <dt>Where</dt>
+            <dd>The staff edit and delete log channel only (not stored in Esmé's database).</dd>
+          </dl>
+        </div>
+
+        <div class="record">
+          <h3>Welcomes, roles, voice rooms &amp; member count</h3>
+          <dl>
+            <dt>What</dt>
+            <dd>Welcome cards show your mention, avatar, and member count when you join. Reaction panels grant colour and pronoun roles. Temporary voice rooms use your display name in the room title and delete when empty. An optional stats channel displays the server's total member count every 10 minutes.</dd>
+            <dt>Why</dt>
+            <dd>To greet newcomers, let members pick roles, tidy up voice rooms, and display member count.</dd>
+            <dt>Where</dt>
+            <dd>For these features, Esmé's database stores only reaction panel and active temporary voice channel IDs (never who created a room). Voice audio is never recorded.</dd>
+          </dl>
+        </div>
+
+        <div class="record">
+          <h3>Staff tools &amp; backups</h3>
+          <dl>
+            <dt>What</dt>
+            <dd>Staff can post, react, reply, or purge channels as Esmé, toggle bot switches via <code>/controls</code> (saving who toggled them), send private notes via Esmé's Post Office (<code>/esmedm-controller</code>), and run daily database backups at 18:30 UTC (or manually via <code>/backup_now</code>). Standard console logs also run on the host machine.</dd>
+            <dt>Why</dt>
+            <dd>To administer the server, assist members, and restore Esmé if anything breaks.</dd>
+            <dt>Where</dt>
+            <dd>Staff Post Office DMs log sender, recipient, delivery status, and the message text in the staff commands log (not in Esmé's database). Full <code>activity.db</code> snapshots go to the staff backup channel.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section id="doesnt">
+        <h2>What Esmé doesn't keep</h2>
+        <ul class="plain">
+          <li><strong>An archive of normal chat:</strong> Esmé doesn't save regular messages in a database; only edits, deletions, and closed ticket transcripts are posted to staff channels.</li>
+          <li><strong>AI chat history or infraction counts:</strong> Chat messages aren't saved after replying, and no warning or timeout counters are kept.</li>
+          <li><strong>Voice audio or voice logs:</strong> Voice channels aren't recorded and Esmé doesn't track who speaks to whom.</li>
+          <li><strong>Personal contact or payment details:</strong> No emails, phone numbers, IP addresses, payment info, or exact locations (only a chosen timezone offset if you submit a birthday).</li>
+          <li><strong>Incoming DMs:</strong> Esmé ignores direct messages sent to her.</li>
+        </ul>
+      </section>
+
+      <section id="why">
+        <h2>Why we keep it</h2>
+        <p>Activity counts, tickets, moderation logs, edit/delete logs, automatic moderation, and backups exist to run and protect the server (our legitimate interest under laws like the GDPR). Birthdays and ticket or application details are submitted by your choice.</p>
+        <p>Esmé uses Discord's <em>Message Content</em> and <em>Server Members</em> intents strictly to read messages for chat, activity, quotes, automod, and logs, and to see server members for roles, welcomes, birthdays, and moderation.</p>
+      </section>
+
+      <section id="retention">
+        <h2>How long we keep it</h2>
+        <ul class="plain">
+          <li><strong>Activity counts:</strong> Kept until you ask us to remove them (leaving the server doesn't clear them automatically).</li>
+          <li><strong>Birthdays &amp; submission history:</strong> Deleted automatically if you leave the server or drop the Hall Revelers role, or sooner if you ask.</li>
+          <li><strong>Staff logs, transcripts &amp; media log copies:</strong> Kept as long as staff need them for server safety, or until staff delete them.</li>
+          <li><strong>AI chats &amp; automod memory:</strong> Not stored by Esmé; external AI retention follows the AI provider's own terms.</li>
+          <li><strong>Public messages:</strong> Welcome cards, birthday announcements, and quote/GIF posts stay in channels until you or staff delete them.</li>
+          <li><strong>Backups:</strong> Database snapshots stay in the staff backup channel until staff delete them. Removing live data doesn't alter earlier backup files (and older backups from prior versions may retain legacy fields until deleted).</li>
+        </ul>
+      </section>
+
+      <section id="deleting">
+        <h2>Deleting your data</h2>
+        <p>Email us or open a support ticket with your Discord username or user ID and tell us what you want removed. We can delete your activity count, birthday and submission history, clear your entries from the edit and delete log, and remove ticket transcripts or quote/GIF copies where possible.</p>
+        <p>Records of warnings, timeouts, kicks, bans, honeypot catches, and under-18 removals may be retained so people cannot erase moderation history to evade server rules. We'll reply to confirm what was removed and what was kept.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:esmeauge@gmail.com?subject=Esm%C3%A9%20data%20request">Email esmeauge@gmail.com</a>
+          <a class="btn btn-ghost" href="https://discord.gg/xBFHWWE6eu">Open a ticket on Discord</a>
+        </div>
+      </section>
+
+      <section id="access">
+        <h2>Who can see it</h2>
+        <ul class="plain">
+          <li><strong>Server staff:</strong> Staff with access to private log and backup channels can view ticket logs, transcripts, mod logs, edit/delete logs, media logs, command logs, AI error logs, and backups.</li>
+          <li><strong>Bot operator:</strong> Only the person running Esmé can access her host machine and local SQLite database. She uses no external database or analytics service.</li>
+          <li><strong>External AI service:</strong> Chat messages and context sent to Esmé go to an external AI provider configured by the bot operator, which handles them under its own terms and privacy policy (which may include review or model improvement/training). We can't delete data once sent there—if you prefer not to use it, don't @mention or reply to Esmé.</li>
+          <li><strong>Discord &amp; third parties:</strong> Everything posted on Discord is also stored by Discord under <a href="https://discord.com/privacy">Discord's Privacy Policy</a>. We never sell, rent, or share your data with advertisers or data brokers.</li>
+        </ul>
+      </section>
+
+      <section id="children">
+        <h2>Age limit</h2>
+        <p>Vinland's Farmhouse is strictly for adults (18+). You must be at least 18 to join the server or use Esmé, regardless of Discord's lower minimum age. Members who choose the under-18 option during onboarding receive <em>The Young Wolf</em> role and are removed automatically after 5 minutes; if we find any other data from someone under 18, we will delete it.</p>
+      </section>
+
+      <section id="changes">
+        <h2>Changes</h2>
+        <p>When this policy changes, we'll update the date at the top and announce meaningful changes in the server.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>For privacy questions or data removal requests, reach out either way:</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:esmeauge@gmail.com">Email esmeauge@gmail.com</a>
+          <a class="btn btn-ghost" href="https://discord.gg/xBFHWWE6eu">Join Vinland's Farmhouse</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>Esmé is an independent Discord bot and is not affiliated with or endorsed by Discord Inc.</p>
+    <p>This page sets no cookies and loads no analytics or scripts from anywhere else. Its banner image is loaded from Google's servers, so Google can see that your browser requested it.</p>
+  </footer>
+</div>
+</body>
+</html>
