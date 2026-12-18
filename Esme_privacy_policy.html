@@ -252,7 +252,7 @@ footer p { max-width: 62ch; margin-bottom: 0.5rem; }
   <div class="titleblock">
     <h1>Esmé's Privacy Policy</h1>
     <p class="lede">What Esmé handles and remembers in Vinland's Farmhouse, why she needs it, and how to have it removed.</p>
-    <p class="updated">Last updated 15 December 2026</p>
+    <p class="updated">Last updated 18 December 2026</p>
   </div>
 
   <div class="layout">
@@ -275,11 +275,11 @@ footer p { max-width: 62ch; margin-bottom: 0.5rem; }
     <main id="main">
       <section id="short">
         <h2>The short version</h2>
-        <p>Esmé is a custom Discord bot that runs only in Vinland's Farmhouse. She handles welcomes, activity ranks, birthdays, role panels, temporary voice rooms, member counts, tickets, Farm applications, AI chat, quote and GIF tools, and moderation.</p>
+        <p>Esmé is a custom Discord bot that runs only in Vinland's Farmhouse. She handles welcomes, activity ranks, birthdays, role panels, temporary voice rooms, member counts, tickets, Farm applications, staff rooms, DMs, AI chat, quote and GIF tools, and moderation.</p>
         <div class="short">
           <ul>
             <li><strong>Database records:</strong> Esmé's database keeps only message counts for rank promotion (never message text), optional birthdays, role panel IDs, temporary voice channel IDs, and staff toggle/counter states.</li>
-            <li><strong>Staff logs:</strong> Ticket transcripts, moderation actions, edited or deleted messages, staff-sent DMs, command logs, and copies of quote/GIF images live in staff-only Discord channels.</li>
+            <li><strong>Staff logs:</strong> Ticket transcripts, moderation actions, edited or deleted messages, direct messages to or from Esmé, command logs, and copies of quote/GIF images live in staff-only Discord channels.</li>
             <li><strong>AI chat:</strong> Mentioning or replying to Esmé inside her chat area sends your message and limited recent context to an outside AI service to generate a reply. Esmé doesn't save chats in her database.</li>
             <li><strong>No ads or selling:</strong> Nothing is sold or shared with advertisers, and we don't train AI ourselves. The outside AI service handles chat inputs under its own terms. <a href="#access">More below.</a></li>
             <li><strong>Removal:</strong> You can ask us to remove your stored data at any time. <a href="#deleting">Here's how.</a></li>
@@ -327,14 +327,14 @@ footer p { max-width: 62ch; margin-bottom: 0.5rem; }
         </div>
 
         <div class="record">
-          <h3>Tickets &amp; Farm applications</h3>
+          <h3>Tickets, Farm applications &amp; staff rooms</h3>
           <dl>
             <dt>What</dt>
-            <dd>Private channels (<code>ticket-*</code> or <code>farmers-*</code>) with your username and user ID in the channel topic. Farm applications ask 5 intake questions in the ticket (JanitorAI profile link, why you make bots, rooms in other servers, why a Farm here, and rule agreement).</dd>
+            <dd>Private channels (<code>support-*</code>, legacy <code>ticket-*</code>, <code>farmers-*</code>, or <code>staff-*</code>) with your username and user ID in the channel topic. Staff rooms may also include members invited by staff. Farm applications ask 5 intake questions in the ticket (JanitorAI profile link, why you make bots, rooms in other servers, why a Farm here, and rule agreement).</dd>
             <dt>Why</dt>
-            <dd>To support members, review Farm applications, and resolve disputes.</dd>
+            <dd>To support members, review Farm applications, hold private staff discussions, and resolve disputes.</dd>
             <dt>Where</dt>
-            <dd>Staff roles are pinged on open; open/close notes go to the staff ticket log; and full HTML (or text) transcripts with messages, timestamps, and attachments go to the staff transcript channel before the channel is deleted.</dd>
+            <dd>Staff roles (and any invited members) are pinged on open; open/close notes go to the staff ticket log; and full HTML (or text) transcripts with messages, timestamps, and attachments go to the staff transcript channel before the channel is deleted.</dd>
           </dl>
         </div>
 
@@ -342,11 +342,11 @@ footer p { max-width: 62ch; margin-bottom: 0.5rem; }
           <h3>Quotes &amp; GIFs</h3>
           <dl>
             <dt>What</dt>
-            <dd><code>esme!quote</code> and the Quote menu render a message's text (up to 450 characters), author names, avatar, and message link (blocked in tickets and the honeypot). <code>esme!gif</code> converts a still image attachment or Discord-hosted embed image into a GIF.</dd>
+            <dd><code>esme!quote</code> and the Quote menu render a message's text (up to 450 characters), author names, avatar, and message link (blocked in tickets, staff rooms, and the honeypot). <code>esme!gif</code> converts a still image attachment or Discord-hosted embed image into a GIF.</dd>
             <dt>Why</dt>
             <dd>Fun visual extras for server members.</dd>
             <dt>Where</dt>
-            <dd>Posted in the channel, with a copy and requester note sent to the staff media log (skipped in ticket and Farm channels). Nothing is saved in Esmé's database.</dd>
+            <dd>Posted in the channel, with a copy and requester note sent to the staff media log (skipped in ticket, Farm, and staff channels). Nothing is saved in Esmé's database.</dd>
           </dl>
         </div>
 
@@ -411,14 +411,26 @@ footer p { max-width: 62ch; margin-bottom: 0.5rem; }
         </div>
 
         <div class="record">
+          <h3>Direct messages (DMs)</h3>
+          <dl>
+            <dt>What</dt>
+            <dd>Incoming DMs sent to Esmé (text, reply snippet, stickers, and up to 9 re-uploaded attachments within server file limits), DM reactions, DM edits (before/after text when cached), and private notes staff send via Esmé's Post Office (<code>/esmedm-controller</code>).</dd>
+            <dt>Why</dt>
+            <dd>To deliver staff notices and let staff see messages, replies, or reactions sent to Esmé.</dd>
+            <dt>Where</dt>
+            <dd>Posted to the staff commands log (with sender/recipient details, user ID, and timestamps); not saved in Esmé's database.</dd>
+          </dl>
+        </div>
+
+        <div class="record">
           <h3>Staff tools &amp; backups</h3>
           <dl>
             <dt>What</dt>
-            <dd>Staff can post, react, reply, or purge channels as Esmé, toggle bot switches via <code>/controls</code> (saving who toggled them), send private notes via Esmé's Post Office (<code>/esmedm-controller</code>), and run daily database backups at 18:30 UTC (or manually via <code>/backup_now</code>). Standard console logs also run on the host machine.</dd>
+            <dd>Staff can post (<code>/say</code>, <code>/message</code>, <code>/box</code>), react, reply, or purge channels as Esmé, toggle bot switches via <code>/controls</code> (saving who toggled them), and run daily database backups at 18:30 UTC (or manually via <code>/backup_now</code>). Standard console logs also run on the host machine.</dd>
             <dt>Why</dt>
             <dd>To administer the server, assist members, and restore Esmé if anything breaks.</dd>
             <dt>Where</dt>
-            <dd>Staff Post Office DMs log sender, recipient, delivery status, and the message text in the staff commands log (not in Esmé's database). Full <code>activity.db</code> snapshots go to the staff backup channel.</dd>
+            <dd>Staff <code>/say</code>, <code>/message</code>, and <code>/box</code> posts, panel posts, and controller toggles log in the staff commands log (not in Esmé's database). Full <code>activity.db</code> snapshots go to the staff backup channel.</dd>
           </dl>
         </div>
       </section>
@@ -426,17 +438,16 @@ footer p { max-width: 62ch; margin-bottom: 0.5rem; }
       <section id="doesnt">
         <h2>What Esmé doesn't keep</h2>
         <ul class="plain">
-          <li><strong>An archive of normal chat:</strong> Esmé doesn't save regular messages in a database; only edits, deletions, and closed ticket transcripts are posted to staff channels.</li>
+          <li><strong>An archive of normal server chat:</strong> Esmé doesn't save regular messages or DMs in a database; only edits, deletions, DMs to Esmé, and closed ticket transcripts are posted to staff channels.</li>
           <li><strong>AI chat history or infraction counts:</strong> Chat messages aren't saved after replying, and no warning or timeout counters are kept.</li>
           <li><strong>Voice audio or voice logs:</strong> Voice channels aren't recorded and Esmé doesn't track who speaks to whom.</li>
           <li><strong>Personal contact or payment details:</strong> No emails, phone numbers, IP addresses, payment info, or exact locations (only a chosen timezone offset if you submit a birthday).</li>
-          <li><strong>Incoming DMs:</strong> Esmé ignores direct messages sent to her.</li>
         </ul>
       </section>
 
       <section id="why">
         <h2>Why we keep it</h2>
-        <p>Activity counts, tickets, moderation logs, edit/delete logs, automatic moderation, and backups exist to run and protect the server (our legitimate interest under laws like the GDPR). Birthdays and ticket or application details are submitted by your choice.</p>
+        <p>Activity counts, tickets, moderation logs, edit/delete and DM logs, automatic moderation, and backups exist to run and protect the server (our legitimate interest under laws like the GDPR). Birthdays and ticket or application details are submitted by your choice.</p>
         <p>Esmé uses Discord's <em>Message Content</em> and <em>Server Members</em> intents strictly to read messages for chat, activity, quotes, automod, and logs, and to see server members for roles, welcomes, birthdays, and moderation.</p>
       </section>
 
@@ -445,7 +456,7 @@ footer p { max-width: 62ch; margin-bottom: 0.5rem; }
         <ul class="plain">
           <li><strong>Activity counts:</strong> Kept until you ask us to remove them (leaving the server doesn't clear them automatically).</li>
           <li><strong>Birthdays &amp; submission history:</strong> Deleted automatically if you leave the server or drop the Hall Revelers role, or sooner if you ask.</li>
-          <li><strong>Staff logs, transcripts &amp; media log copies:</strong> Kept as long as staff need them for server safety, or until staff delete them.</li>
+          <li><strong>Staff logs, DM logs, transcripts &amp; media log copies:</strong> Kept as long as staff need them for server safety, or until staff delete them.</li>
           <li><strong>AI chats &amp; automod memory:</strong> Not stored by Esmé; external AI retention follows the AI provider's own terms.</li>
           <li><strong>Public messages:</strong> Welcome cards, birthday announcements, and quote/GIF posts stay in channels until you or staff delete them.</li>
           <li><strong>Backups:</strong> Database snapshots stay in the staff backup channel until staff delete them. Removing live data doesn't alter earlier backup files (and older backups from prior versions may retain legacy fields until deleted).</li>
@@ -454,7 +465,7 @@ footer p { max-width: 62ch; margin-bottom: 0.5rem; }
 
       <section id="deleting">
         <h2>Deleting your data</h2>
-        <p>Email us or open a support ticket with your Discord username or user ID and tell us what you want removed. We can delete your activity count, birthday and submission history, clear your entries from the edit and delete log, and remove ticket transcripts or quote/GIF copies where possible.</p>
+        <p>Email us or open a support ticket with your Discord username or user ID and tell us what you want removed. We can delete your activity count, birthday and submission history, clear your entries from the edit/delete and DM logs, and remove ticket transcripts or quote/GIF copies where possible.</p>
         <p>Records of warnings, timeouts, kicks, bans, honeypot catches, and under-18 removals may be retained so people cannot erase moderation history to evade server rules. We'll reply to confirm what was removed and what was kept.</p>
         <div class="actions">
           <a class="btn btn-primary" href="mailto:esmeauge@gmail.com?subject=Esm%C3%A9%20data%20request">Email esmeauge@gmail.com</a>
@@ -465,7 +476,7 @@ footer p { max-width: 62ch; margin-bottom: 0.5rem; }
       <section id="access">
         <h2>Who can see it</h2>
         <ul class="plain">
-          <li><strong>Server staff:</strong> Staff with access to private log and backup channels can view ticket logs, transcripts, mod logs, edit/delete logs, media logs, command logs, AI error logs, and backups.</li>
+          <li><strong>Server staff:</strong> Staff with access to private log and backup channels can view ticket logs, transcripts, mod logs, edit/delete logs, media logs, command and DM logs, AI error logs, and backups.</li>
           <li><strong>Bot operator:</strong> Only the person running Esmé can access her host machine and local SQLite database. She uses no external database or analytics service.</li>
           <li><strong>External AI service:</strong> Chat messages and context sent to Esmé go to an external AI provider configured by the bot operator, which handles them under its own terms and privacy policy (which may include review or model improvement/training). We can't delete data once sent there—if you prefer not to use it, don't @mention or reply to Esmé.</li>
           <li><strong>Discord &amp; third parties:</strong> Everything posted on Discord is also stored by Discord under <a href="https://discord.com/privacy">Discord's Privacy Policy</a>. We never sell, rent, or share your data with advertisers or data brokers.</li>
