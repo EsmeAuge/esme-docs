@@ -227,34 +227,73 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Morning Porch / Evening Hearth Toggle */
 .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 38px;
-  padding: 5px 13px 5px 7px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-  flex-shrink: 0;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s ease, transform 0.2s var(--ease);
-}
-.theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
-
-.toggle-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
   display: grid;
   place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ease);
 }
-.toggle-icon svg { width: 14px; height: 14px; }
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+  transform: scale(0.92);
+}
+
+/* Sun and moon share one spot; the inactive one waits below the button */
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: 22px;
+  height: 22px;
+  transition: transform 0.55s var(--ease), opacity 0.35s ease;
+}
+
+[data-theme="porch"] .toggle-moon,
+[data-theme="hearth"] .toggle-sun {
+  opacity: 0;
+  transform: translateY(26px) rotate(-90deg);
+}
+
+.sun-rays {
+  transform-origin: 12px 12px;
+  transition: transform 0.6s var(--ease);
+}
+
+.theme-toggle:hover .sun-rays {
+  transform: rotate(45deg);
+}
+
+.moon-star {
+  animation: star-twinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  50% { opacity: 0.3; }
+}
+
+.theme-toggle:focus-visible {
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 
 /* Hero Banner */
 .hero {
@@ -439,6 +478,7 @@ code {
   border: 1px solid var(--line);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.88em;
+  overflow-wrap: anywhere;
   color: var(--ink);
 }
 
