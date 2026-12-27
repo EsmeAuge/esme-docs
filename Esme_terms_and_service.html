@@ -65,7 +65,7 @@
       <h1>Esmé's Terms of Service</h1>
       <p class="lede">The ground rules for using Esmé in Vinland's Farmhouse, in plain language.</p>
       <div class="doc-meta">
-        <span class="doc-badge">Last updated 26 December 2026</span>
+        <span class="doc-badge">Last updated 27 December 2026</span>
         <span>Also see: <a href="Esme_privacy_policy.html">Privacy Policy</a></span>
       </div>
     </div>
@@ -100,7 +100,7 @@
             <ul>
               <li>Esmé is free for members of Vinland's Farmhouse.</li>
               <li>Be respectful, and don't spam, trick, or try to break her.</li>
-              <li>Never post in the armed honeypot channel—it kicks you immediately (only Esmé and the server owner are skipped).</li>
+              <li>Never post in the armed honeypot channel—it kicks you immediately (only Esmé and the server owner are skipped), and staff keep a copy of what you posted.</li>
               <li>The server is 18+. Picking the under-18 onboarding answer assigns the <strong>Wanderers</strong> role and removes you after about 5 minutes.</li>
               <li>Automatic moderation deletes external Discord invites and times out spam floods or mass mentions.</li>
               <li>Esmé chats using AI and can be wrong—she is a fictional character, not a person or advisor.</li>
@@ -154,7 +154,7 @@
 
         <section id="honeypot">
           <h2>Honeypot and moderation</h2>
-          <p><strong>Honeypot trap:</strong> One channel carries a clear warning as a trap for spam bots and compromised accounts. When armed (on by default), posting anything there deletes your message and kicks you immediately—only Esmé and the server owner are skipped. Do not post there, even as a joke.</p>
+          <p><strong>Honeypot trap:</strong> One channel carries a clear warning as a trap for spam bots and compromised accounts. When armed (on by default), posting anything there deletes your message and kicks you immediately—only Esmé and the server owner are skipped. Do not post there, even as a joke. Before deleting it, Esmé copies your message and any files for staff review (see the <a href="Esme_privacy_policy.html">Privacy Policy</a>).</p>
           <p><strong>Under-18 &amp; automatic moderation:</strong> Esmé kicks non-exempt onboarding members holding the <strong>Wanderers</strong> role after about 5 minutes (checked every 30 seconds). When AutoMod is on, she also deletes external Discord invite links (server's own invites allowed), deletes 5+ unique mentions or <code>@everyone</code> with a 15-minute timeout, purges up to 15 recent messages with a 10-minute timeout for 4+ duplicate messages or 10+ burst messages within 7 seconds, and alerts staff when 6+ accounts join within 10 seconds (30-second alert cooldown). Bots, the server owner, administrators, <strong>Shepherds</strong>, <strong>Elder Shepherds</strong>, and <strong>Lord of the Farm</strong> are exempt from AutoMod and under-18 kicks. Staff can adjust these thresholds live in the dashboard.</p>
           <p><strong>Staff actions &amp; appeals:</strong> Staff use Esmé to warn, time out (1 minute to 28 days, default 60 minutes), kick, ban (by member or user ID), unban, purge channels, and review edit/delete, command, AI error, and DM logs (both in Discord and in the rolling dashboard archive). If you believe an automatic kick or moderation action was a mistake, email us for review.</p>
         </section>
@@ -168,12 +168,12 @@
         <section id="dashboard">
           <h2>Staff web dashboard</h2>
           <p>Esmé's web dashboard is strictly for the server owner, bot owner, members with Discord's <em>Administrator</em> permission, <strong>Elder Shepherds</strong>, and <strong>Shepherds</strong>. Signing in uses Discord OAuth2 (<code>identify</code> scope only) and creates a 30-minute signed HTTP-only session cookie (<code>esme_dash_session_v2</code>) whose access is re-verified on every request.</p>
-          <p>Authorized staff who use the dashboard agree not to share their session or account, to handle live logs (streamed via SSE and archived in <code>dashboard_logs</code> up to 1,500 rows), birthday records, and Post Office DMs responsibly, and to remember that every switch toggle, live config or panel override, and outbound DM is recorded with your staff identity or timestamp.</p>
+          <p>Authorized staff who use the dashboard agree not to share their session or account, to handle live logs (streamed via SSE and archived in <code>dashboard_logs</code> up to 1,500 rows), birthday records, saved honeypot files, and Post Office DMs responsibly, and to remember that every switch toggle, live config or panel override, and outbound DM is recorded with your staff identity or timestamp.</p>
         </section>
 
         <section id="content">
           <h2>Your content</h2>
-          <p>You keep ownership of what you write. By using Esmé, you permit us to process and display your submissions as described in the Privacy Policy—including birthday announcements, ticket transcripts, DMs to Esmé, AI chat prompts and images, quote and GIF renders, staff media log copies, and the rolling <code>dashboard_logs</code> archive. You are responsible for having the right to share any text, links, or images you submit. Ask staff if you want a quote of your message taken down.</p>
+          <p>You keep ownership of what you write. By using Esmé, you permit us to process and display your submissions as described in the Privacy Policy—including birthday announcements, ticket transcripts, honeypot copies, DMs to Esmé, AI chat prompts and images, quote and GIF renders, staff media log copies, and the rolling <code>dashboard_logs</code> archive. You are responsible for having the right to share any text, links, or images you submit. Ask staff if you want a quote of your message taken down.</p>
           <p>Esmé's code, written lines, and artwork belong to their respective creators and may not be copied, resold, or redistributed without permission.</p>
         </section>
 

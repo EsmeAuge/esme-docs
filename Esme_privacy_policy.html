@@ -65,7 +65,7 @@
       <h1>Esmé's Privacy Policy</h1>
       <p class="lede">What Esmé handles and remembers in Vinland's Farmhouse, why she needs it, and how to have it removed.</p>
       <div class="doc-meta">
-        <span class="doc-badge">Last updated 26 December 2026</span>
+        <span class="doc-badge">Last updated 27 December 2026</span>
         <span>Also see: <a href="Esme_terms_and_service.html">Terms of Service</a></span>
       </div>
     </div>
@@ -97,6 +97,7 @@
             <ul>
               <li><strong>Local SQLite database (<code>activity.db</code>):</strong> Stores counted messages for Homesteader promotion (never regular message text), optional birthdays and submission history, reaction panel IDs, active temporary voice room IDs, live config and panel overrides, switch and counter states, and a rolling archive of the latest 1,500 staff log cards.</li>
               <li><strong>Staff channels &amp; live stream:</strong> Ticket transcripts, moderation actions, edited or deleted messages, DMs to or from Esmé, command logs, AI error logs, and quote/GIF copies go to private staff Discord channels. Most log cards (not quote/GIF copies or full transcript files) also mirror into <code>dashboard_logs</code> and stream live to open staff dashboard tabs.</li>
+              <li><strong>Honeypot:</strong> Anything posted in the armed trap channel is copied, including its files, before it is deleted, so staff can review it.</li>
               <li><strong>Staff web dashboard:</strong> Only the server owner, bot owner, administrators, <strong>Elder Shepherds</strong>, and <strong>Shepherds</strong> can sign in via Discord OAuth2 (<code>identify</code> scope only), using a 30-minute signed HTTP-only cookie (<code>esme_dash_session_v2</code>).</li>
               <li><strong>AI chat:</strong> Mentioning or replying to Esmé inside her chat category sends your message, limited recent history, and up to 3 resized images to an outside AI service to generate a reply. Esmé doesn't save AI chats in her database.</li>
               <li><strong>No ads or selling:</strong> Nothing is sold or shared with advertisers, and we don't train AI ourselves. The outside AI service handles chat inputs under its own terms. <a href="#access">More below.</a></li>
@@ -177,7 +178,9 @@
               <dt>Why</dt>
               <dd>To keep the server safe and keep a record of staff actions.</dd>
               <dt>Where</dt>
-              <dd>The staff mod log channel, <code>dashboard_logs</code>, Discord's audit log, public channel notices (username, user ID, avatar, and reason), and DMs when Discord allows. The honeypot stores only an anonymous total catch count in <code>bot_state</code>.</dd>
+              <dd>The staff mod log channel, <code>dashboard_logs</code>, Discord's audit log, public channel notices (username, user ID, avatar, and reason), and DMs when Discord allows. The total honeypot catch count in <code>bot_state</code> is anonymous.</dd>
+              <dt>Honeypot copies</dt>
+              <dd>For each catch, Esmé keeps the message text (up to 1,500 characters), forwarded text, attachment names and sizes, stickers, link previews, embed text, and polls. Up to 8 files per message (25 MB each, 50 MB total) are saved in a folder on Esmé's host. Text goes to the staff mod log channel and <code>dashboard_logs</code>; files that fit Discord's upload limit are posted to the mod log as spoilers. This also happens if the kick fails.</dd>
             </dl>
           </div>
 
@@ -265,7 +268,7 @@
             <li><strong><code>temp_voice_channels</code>:</strong> Channel ID, server ID, and creation timestamp for currently open temporary voice rooms (never the creator's ID).</li>
             <li><strong><code>bot_state</code>:</strong> Key-value store for feature switch flags (plus last-changed timestamps and staff user IDs), the anonymous honeypot catch count, last birthday role-ping timestamp, controller/DM/panel message IDs and update fingerprints, ticket log message references, and live panel copy overrides (<code>panel_copy:*</code>).</li>
             <li><strong><code>live_settings</code>:</strong> Live overrides of <code>config.yml</code> defaults changed in the staff dashboard (setting key, JSON value, update timestamp, and staff user ID).</li>
-            <li><strong><code>dashboard_logs</code>:</strong> Rolling archive of the latest <strong>1,500</strong> log cards posted by Esmé (category, title, card text, and timestamp) across chat edits/deletes, moderation/AutoMod, DMs, commands, AI errors, and ticket open/close/transcript summary cards. Automatically prunes older rows past 1,500.</li>
+            <li><strong><code>dashboard_logs</code>:</strong> Rolling archive of the latest <strong>1,500</strong> log cards posted by Esmé (category, title, card text, timestamp, and references to saved honeypot files) across chat edits/deletes, moderation/AutoMod/honeypot, DMs, commands, AI errors, and ticket open/close/transcript summary cards. Automatically prunes older rows, and their saved files, past 1,500.</li>
           </ul>
           <p>On startup, Esmé also drops any legacy <code>user_infractions</code> or <code>llm_memory</code> tables and removes the retired <code>chime_miss_streak</code> state key if an older database copy had them.</p>
         </section>
@@ -279,6 +282,7 @@
             <li><strong>Who can get in:</strong> The server owner, the bot owner, members with Discord's <em>Administrator</em> permission, and roles listed in <code>allowed_role_ids</code> (by default, <strong>Elder Shepherds</strong> and <strong>Shepherds</strong>).</li>
             <li><strong>Live SSE log streaming:</strong> The Logs view loads up to 200 recent rows per request from <code>dashboard_logs</code> (filterable by category) and opens a Server-Sent Events stream (<code>/api/logs/stream</code>, with 25-second keepalives) to show new log cards in real time while a staff tab stays open.</li>
             <li><strong>Post Office DMs:</strong> Staff can search non-bot server members (display name, username, user ID, and avatar), send a DM of up to 2,000 characters as Esmé, and watch recent DM activity update live. Every sent or failed DM is logged to the command log channel and <code>dashboard_logs</code>.</li>
+            <li><strong>Honeypot files &amp; status lines:</strong> Staff can view or download saved honeypot files (pictures and videos are blurred until clicked) and edit Esmé's status lines and their timing.</li>
             <li><strong>Live config, switches &amp; panel overrides:</strong> Staff can toggle all 9 feature switches (<strong>Farm Applications</strong>, <strong>Member Count</strong>, <strong>Honeypot</strong>, <strong>Edit &amp; Delete Logs</strong>, <strong>AutoMod &amp; Raid Shield</strong>, <strong>Esmé AI Chat</strong>, <strong>Welcome Greetings</strong>, <strong>Media Command Logs</strong>, and <strong>Join-to-Create Voice Rooms</strong>), override channel/role bindings, thresholds, schedules, and image URLs in <code>live_settings</code>, edit panel copy stored in <code>bot_state</code>, push updates to live Farm and Honeypot panels, reset overrides back to defaults, and view or remove saved birthday entries.</li>
             <li><strong>Browser storage &amp; fonts:</strong> The dashboard runs no ads or tracking scripts. It keeps your lighting theme in browser <code>localStorage</code> and loads fonts from Google Fonts.</li>
           </ul>
@@ -289,7 +293,7 @@
           <ul class="plain">
             <li><strong>A full archive of normal server chat:</strong> Regular messages aren't stored in <code>activity.db</code>; only log cards for edits, deletions, DMs to/from Esmé, moderation, commands, AI errors, and ticket summaries are archived in <code>dashboard_logs</code> (up to the latest 1,500 cards).</li>
             <li><strong>AI chat history or infraction counts:</strong> AI prompts and replies aren't saved after responding, and no running warning or timeout counters are stored.</li>
-            <li><strong>Attachments or full transcripts inside <code>activity.db</code>:</strong> Quote/GIF copies, re-uploaded DM files, avatars, and full HTML/text ticket transcripts stay in Discord channels rather than inside the SQLite database.</li>
+            <li><strong>Attachments or full transcripts inside <code>activity.db</code>:</strong> Quote/GIF copies, re-uploaded DM files, avatars, and full HTML/text ticket transcripts stay in Discord channels rather than inside the SQLite database. Honeypot files are saved in a separate folder on Esmé's host.</li>
             <li><strong>Voice audio or voice logs:</strong> Voice channels aren't recorded, Esmé doesn't track who speaks to whom, and temporary voice room records never store who created a room.</li>
             <li><strong>Personal contact, OAuth, or payment details:</strong> No emails, phone numbers, IP addresses, passwords, payment details, stored Discord OAuth tokens, or exact locations (only a chosen timezone offset if you submit a birthday).</li>
           </ul>
@@ -307,6 +311,7 @@
             <li><strong>Activity counts (<code>user_activity</code>):</strong> Kept until you ask us to remove them (leaving the server doesn't clear them automatically).</li>
             <li><strong>Birthdays &amp; submission history:</strong> Deleted automatically if you leave the server or lose the <strong>Hall Revelers</strong> role, or sooner if you ask or staff remove them.</li>
             <li><strong>Rolling dashboard log archive (<code>dashboard_logs</code>):</strong> Holds at most the newest <strong>1,500</strong> log cards; older entries are pruned automatically as new logs arrive.</li>
+            <li><strong>Honeypot files:</strong> Saved copies on the host are deleted when their log card is pruned from the 1,500-card archive. Copies in the staff mod log stay until staff delete them. Backups include the log text but not these files.</li>
             <li><strong>Live config, switches &amp; panel state (<code>live_settings</code>, <code>bot_state</code>):</strong> Kept until staff reset an override, flip a switch, or delete the stored record.</li>
             <li><strong>Active temp voice rooms (<code>temp_voice_channels</code>):</strong> Deleted as soon as the room empties or on bot restart.</li>
             <li><strong>Dashboard cookies:</strong> <code>esme_oauth_state</code> expires in 5 minutes (or immediately on login callback); <code>esme_dash_session_v2</code> expires in 30 minutes (or immediately on logout).</li>
@@ -320,7 +325,7 @@
         <section id="deleting">
           <h2>Deleting your data</h2>
           <p>Email us or open a support ticket with your Discord username or user ID and tell us what you want removed. The owner's <em>Remove All User Data</em> tool deletes your entries from <code>birthdays</code>, <code>birthday_submissions</code>, and <code>user_activity</code> and clears your in-memory AI cooldown; <em>Remove Birthday Data</em> (and the dashboard's birthday ledger) clears your birthday and submission history.</p>
-          <p>Because those tools don't automatically scrub log channels or the rolling log archive, let us know if you'd also like staff to clear your entries from <code>dashboard_logs</code>, edit/delete and DM log channels, ticket transcripts, or quote/GIF copies where possible. Records of warnings, timeouts, kicks, bans, honeypot catches, and under-18 removals may be retained so people can't erase moderation history to evade server rules. We'll reply to confirm what was removed and what was kept.</p>
+          <p>Because those tools don't automatically scrub log channels or the rolling log archive, let us know if you'd also like staff to clear your entries from <code>dashboard_logs</code>, edit/delete and DM log channels, ticket transcripts, quote/GIF copies, or saved honeypot files where possible. Records of warnings, timeouts, kicks, bans, honeypot catches, and under-18 removals may be retained so people can't erase moderation history to evade server rules. We'll reply to confirm what was removed and what was kept.</p>
           <div class="actions">
             <a class="btn btn-primary" href="mailto:esmeauge@gmail.com?subject=Esm%C3%A9%20data%20request">Email esmeauge@gmail.com</a>
             <a class="btn btn-ghost" href="https://discord.gg/xBFHWWE6eu" target="_blank" rel="noopener noreferrer">Open a ticket on Discord</a>
