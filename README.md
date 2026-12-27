@@ -13,7 +13,7 @@ Bonjour, cher~ Welcome to my little ledger of house papers for **Vinland's Farmh
 | Privacy Policy | [Esme_privacy_policy.html](./Esme_privacy_policy.html) | What I keep in `activity.db` and staff channels, how AI chat and the staff dashboard work, retention, and how to ask for removal. |
 | Terms of Service | [Esme_terms_and_service.html](./Esme_terms_and_service.html) | The ground rules for using me (and the staff dashboard), 18+ and honeypot rules, AI disclaimers, moderation, and liability. |
 
-- **Last updated:** 26 December 2026
+- **Last updated:** 27 December 2026
 - **Live Privacy Policy:** https://esmeauge.github.io/esme-docs/Esme_privacy_policy.html
 - **Live Terms of Service:** https://esmeauge.github.io/esme-docs/Esme_terms_and_service.html
 - **Design & Privacy:** Both pages share [`style.css`](./style.css) with **Morning Porch** / **Evening Hearth** lighting (saved only in your browser's local storage; no cookies or tracking scripts).
