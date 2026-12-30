@@ -71,7 +71,7 @@
       <h1>Esmé's Terms of Service</h1>
       <p class="lede">The ground rules for using Esmé in Vinland's Farmhouse, in plain language.</p>
       <div class="doc-meta">
-        <span class="doc-badge">Last updated 27 December 2026</span>
+        <span class="doc-badge">Last updated 30 December 2026</span>
         <span>Also see: <a href="Esme_privacy_policy.html">Privacy Policy</a></span>
       </div>
     </div>
@@ -86,7 +86,7 @@
           <li><a href="#chat">Chatting with Esmé</a></li>
           <li><a href="#rules">Rules for using Esmé</a></li>
           <li><a href="#honeypot">Honeypot and moderation</a></li>
-          <li><a href="#tickets">Tickets, Farm applications &amp; staff rooms</a></li>
+          <li><a href="#tickets">Tickets, suggestions &amp; staff rooms</a></li>
           <li><a href="#dashboard">Staff web dashboard</a></li>
           <li><a href="#content">Your content</a></li>
           <li><a href="#availability">Availability and changes</a></li>
@@ -125,19 +125,19 @@
           <h2>What Esmé does</h2>
           <p>Esmé is free to use, and features can be toggled or updated live by staff without restarting the bot. Today she:</p>
           <ul class="plain">
-            <li>Welcomes new members who finish onboarding, clear rules screening, and hold the <strong>Seedlings</strong> role, and promotes eligible <strong>Seedlings</strong> to <strong>Homesteaders</strong> at 50 counted messages (at most 1 message counted every 60 seconds).</li>
+            <li>Welcomes new members who finish onboarding, clear rules screening, and hold the <strong>Seedlings</strong> role, posts farewell cards for departing members (sharing the welcome switch, skipping bans) and gate-closed cards on <code>/ban</code>, and promotes eligible <strong>Seedlings</strong> to <strong>Homesteaders</strong> at 50 counted messages (at most 1 message counted every 60 seconds).</li>
             <li>Announces opted-in birthdays (granting <strong>Hall Revelers</strong> on submission and the <strong>Birthday</strong> role for 24 hours on your day; checked every 15 minutes, with <strong>Hall Revelers</strong> pinged at most once per 24 hours) and runs colour and pronoun reaction-role panels.</li>
             <li>Creates Join-to-Create temporary voice rooms (posting a text-chat disclaimer, logging open/close events, exporting HTML or text transcripts of room text chat when closed if members typed there, and deleting rooms when empty or on restart if empty) and updates an optional live member-count voice channel every 10 minutes (off by default).</li>
-            <li>Runs private support tickets, Farm applications, and staff rooms, exporting HTML (or text) transcripts when closed.</li>
+            <li>Runs private support tickets, Farm applications, and staff rooms, plus public suggestion rooms, exporting HTML (or text) transcripts when closed.</li>
             <li>Chats via AI inside her designated chat category when mentioned or replied to.</li>
-            <li>Generates quote PNGs (up to 450 characters, 10-second cooldown) and still-image-to-GIF conversions (up to 25 MB / 40 million pixels, 10-second cooldown), logging copies to the staff media log outside ticket, Farm, and staff channels when media logs are enabled.</li>
+            <li>Generates color quote PNGs (<em>Quote with Esmé</em>, up to 450 characters, 10-second cooldown) and still-image-to-GIF conversions (<em>Gifs with Esmé</em>, up to 25 MB / 40 million pixels, 10-second cooldown) from message context menus; both are blocked in ticket, Farm, staff, suggestion, and honeypot channels, and copies are logged to the staff media log outside ticket, Farm, staff, and suggestion channels when media logs are enabled.</li>
             <li>Supports staff with moderation commands, AutoMod and raid alerts, the honeypot trap, under-18 removal, edit/delete, voice, command, and DM logs, channel purges, staff-sent DMs and messages, daily 18:30 UTC (and manual) database backups, a rolling log archive, and a private staff web dashboard.</li>
           </ul>
         </section>
 
         <section id="chat">
           <h2>Chatting with Esmé</h2>
-          <p>When the AI chat switch is on and you @mention or reply to Esmé inside her chat category, an outside OpenAI-compatible AI service generates her reply. Mentions or replies outside her chat area, <code>esme!</code> commands, <code>@everyone</code> mentions, and the honeypot are ignored.</p>
+          <p>When the AI chat switch is on and you @mention or reply to Esmé inside her chat category, an outside OpenAI-compatible AI service generates her reply. Mentions or replies outside her chat area, messages starting with <code>esme!</code>, <code>@everyone</code> mentions, and the honeypot are ignored.</p>
           <ul class="plain">
             <li><strong>Fictional character:</strong> Her replies are generated and can be wrong or outdated. Never rely on them for medical, legal, financial, or safety decisions, or treat them as official staff statements.</li>
             <li><strong>No sensitive info:</strong> Don't share passwords or private details. Your message, up to 5 of your recent messages from the past 6 hours (300 characters each) with Esmé's replies to them, any replied-to snippet (up to 500 characters), and up to 3 resized images (up to 8 MB each, including direct image URLs fetched by Esmé's host) go to the external AI provider under its own terms (see the <a href="Esme_privacy_policy.html">Privacy Policy</a>).</li>
@@ -150,10 +150,10 @@
           <ul class="plain">
             <li>Use Esmé as intended—respect her cooldowns, don't spam her commands, buttons, or forms, and don't farm meaningless messages to rush <strong>Homesteaders</strong> promotion.</li>
             <li>Don't exploit bugs, bypass permissions, try to access staff-only commands or the web dashboard, or disrupt how Esmé runs; report bugs to staff.</li>
-            <li>Provide honest details in tickets, staff rooms, and Farm applications, and never submit illegal, hateful, harassing, or abusive content through Esmé or her DMs.</li>
+            <li>Provide honest details in tickets, staff rooms, suggestions, and Farm applications, and never submit illegal, hateful, harassing, or abusive content through Esmé or her DMs.</li>
             <li>Don't copy, scrape, or resell Esmé's data, or use her to collect information on other members.</li>
             <li>Don't try to trick her AI into breaking server rules, exposing private details, or generating harmful content.</li>
-            <li>Don't use <code>esme!quote</code>, <em>Quote with Esmé</em>, or <code>esme!gif</code> to harass anyone or mislead others about what someone said, and only submit images or links you have the right to share.</li>
+            <li>Don't use <em>Quote with Esmé</em> or <em>Gifs with Esmé</em> to harass anyone or mislead others about what someone said, and only submit images or links you have the right to share.</li>
             <li>Don't evade automatic moderation or any ban, timeout, or kick (including with alt accounts), and follow all server rules.</li>
           </ul>
         </section>
@@ -166,9 +166,9 @@
         </section>
 
         <section id="tickets">
-          <h2>Tickets, Farm applications, and staff rooms</h2>
-          <p>Support tickets (<code>support-*</code> and legacy <code>ticket-*</code>), Farm applications (<code>farmers-*</code>), and staff rooms (<code>staff-*</code>) open private channels with <strong>Shepherds</strong>, <strong>Elder Shepherds</strong>, and <strong>Lord of the Farm</strong> (plus up to 25 members invited into a staff room). Full HTML (or plain-text) transcripts are saved to the staff transcript channel when a ticket closes, right before the channel is deleted 5 seconds later.</p>
-          <p><strong>Shepherds</strong> and higher (or administrators) may close support and Farm tickets at any time; <strong>staff rooms can only be closed by the server owner</strong>. Farm applications ask a few intake questions (including your JanitorAI profile link, 2&ndash;3 proudest bots, why you make bots, rooms in other servers, why a Farm here, and questions about the kindness rule); meeting every requirement does not guarantee acceptance.</p>
+          <h2>Tickets, Farm applications, suggestions, and staff rooms</h2>
+          <p>Support tickets (<code>support-*</code> and legacy <code>ticket-*</code>), Farm applications (<code>farmers-*</code>), and staff rooms (<code>staff-*</code>) open private channels with <strong>Shepherds</strong>, <strong>Elder Shepherds</strong>, and <strong>Lord of the Farm</strong> (plus up to 25 members invited into a staff room). Suggestion rooms (<code>suggestions-*</code>) are <strong>public</strong>—everyone in the server can read and reply inside them. Full HTML (or plain-text) transcripts are saved to the staff transcript channel when a room closes, right before the channel is deleted 5 seconds later.</p>
+          <p><strong>Shepherds</strong> and higher (or administrators) may close support, Farm, and suggestion rooms at any time; <strong>staff rooms can only be closed by the server owner</strong>. Farm applications ask a few intake questions (including your JanitorAI profile link, 2&ndash;3 proudest bots, why you make bots, rooms in other servers, why a Farm here, and questions about the kindness rule); meeting every requirement does not guarantee acceptance.</p>
         </section>
 
         <section id="dashboard">
@@ -179,7 +179,7 @@
 
         <section id="content">
           <h2>Your content</h2>
-          <p>You keep ownership of what you write. By using Esmé, you permit us to process and display your submissions as described in the Privacy Policy—including birthday announcements, ticket and voice room text-chat transcripts, honeypot copies, DMs to Esmé, AI chat prompts and images, quote and GIF renders, staff media log copies, and the rolling <code>dashboard_logs</code> archive. You are responsible for having the right to share any text, links, or images you submit. Ask staff if you want a quote of your message taken down.</p>
+          <p>You keep ownership of what you write. By using Esmé, you permit us to process and display your submissions as described in the Privacy Policy—including birthday announcements, suggestions, ticket and voice room text-chat transcripts, honeypot copies, DMs to Esmé, AI chat prompts and images, quote and GIF renders, staff media log copies, and the rolling <code>dashboard_logs</code> archive. You are responsible for having the right to share any text, links, or images you submit. Ask staff if you want a quote of your message taken down.</p>
           <p>Esmé's code, written lines, and artwork belong to their respective creators and may not be copied, resold, or redistributed without permission.</p>
         </section>
 
