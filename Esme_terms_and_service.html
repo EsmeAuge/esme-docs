@@ -71,7 +71,7 @@
       <h1>Esmé's Terms of Service</h1>
       <p class="lede">The ground rules for using Esmé in Vinland's Farmhouse, in plain language.</p>
       <div class="doc-meta">
-        <span class="doc-badge">Last updated 30 December 2026</span>
+        <span class="doc-badge">Last updated 2 January 2027</span>
         <span>Also see: <a href="Esme_privacy_policy.html">Privacy Policy</a></span>
       </div>
     </div>
@@ -130,7 +130,7 @@
             <li>Creates Join-to-Create temporary voice rooms (posting a text-chat disclaimer, logging open/close events, exporting HTML or text transcripts of room text chat when closed if members typed there, and deleting rooms when empty or on restart if empty) and updates an optional live member-count voice channel every 10 minutes (off by default).</li>
             <li>Runs private support tickets, Farm applications, and staff rooms, plus public suggestion rooms, exporting HTML (or text) transcripts when closed.</li>
             <li>Chats via AI inside her designated chat category when mentioned or replied to.</li>
-            <li>Generates color quote PNGs (<em>Quote with Esmé</em>, up to 450 characters, 10-second cooldown) and still-image-to-GIF conversions (<em>Gifs with Esmé</em>, up to 25 MB / 40 million pixels, 10-second cooldown) from message context menus; both are blocked in ticket, Farm, staff, suggestion, and honeypot channels, and copies are logged to the staff media log outside ticket, Farm, staff, and suggestion channels when media logs are enabled.</li>
+            <li>Makes vertical quote cards (<em>Quote with Esmé</em>, up to 450 characters, 10-second cooldown) that the quote maker, the person quoted, and staff can restyle, turn into a GIF, or remove (style buttons retire after 30 days), and still-image-to-GIF conversions (<em>Gifs with Esmé</em>, up to 25 MB / 40 million pixels, 10-second cooldown) from message context menus; both are blocked in ticket, Farm, staff, suggestion, and honeypot channels, and copies are logged to the staff media log outside ticket, Farm, staff, and suggestion channels when media logs are enabled.</li>
             <li>Supports staff with moderation commands, AutoMod and raid alerts, the honeypot trap, under-18 removal, edit/delete, voice, command, and DM logs, channel purges, staff-sent DMs and messages, daily 18:30 UTC (and manual) database backups, a rolling log archive, and a private staff web dashboard.</li>
           </ul>
         </section>
@@ -174,12 +174,12 @@
         <section id="dashboard">
           <h2>Staff web dashboard</h2>
           <p>Esmé's web dashboard is strictly for the server owner, bot owner, members with Discord's <em>Administrator</em> permission, <strong>Elder Shepherds</strong>, and <strong>Shepherds</strong>. Signing in uses Discord OAuth2 (<code>identify</code> scope only) and creates a 30-minute signed HTTP-only session cookie (<code>esme_dash_session_v2</code>) whose access is re-verified on every request.</p>
-          <p>Authorized staff who use the dashboard agree not to share their session or account, to handle live logs (streamed via SSE and archived in <code>dashboard_logs</code> up to 1,500 rows), birthday records, saved honeypot files, and Post Office DMs responsibly, and to remember that every switch toggle, live config or panel override, and outbound DM is recorded with your staff identity or timestamp.</p>
+          <p>Authorized staff who use the dashboard agree not to share their session or account, to handle live logs (streamed via SSE and archived in <code>dashboard_logs</code> up to 1,500 rows), birthday records, quote previews, saved honeypot files, and Post Office DMs responsibly, and to remember that every switch toggle, live config or panel override, and outbound DM is recorded with your staff identity or timestamp.</p>
         </section>
 
         <section id="content">
           <h2>Your content</h2>
-          <p>You keep ownership of what you write. By using Esmé, you permit us to process and display your submissions as described in the Privacy Policy—including birthday announcements, suggestions, ticket and voice room text-chat transcripts, honeypot copies, DMs to Esmé, AI chat prompts and images, quote and GIF renders, staff media log copies, and the rolling <code>dashboard_logs</code> archive. You are responsible for having the right to share any text, links, or images you submit. Ask staff if you want a quote of your message taken down.</p>
+          <p>You keep ownership of what you write. By using Esmé, you permit us to process and display your submissions as described in the Privacy Policy—including birthday announcements, suggestions, ticket and voice room text-chat transcripts, honeypot copies, DMs to Esmé, AI chat prompts and images, quote cards (with the quoted text saved for up to 30 days) and GIF renders, staff media log copies, and the rolling <code>dashboard_logs</code> archive. You are responsible for having the right to share any text, links, or images you submit. If someone quotes your message, you can take it down with <em>Remove my Quote</em> or ask staff; log copies are handled as described in the Privacy Policy.</p>
           <p>Esmé's code, written lines, and artwork belong to their respective creators and may not be copied, resold, or redistributed without permission.</p>
         </section>
 
